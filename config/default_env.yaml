@@ -1,0 +1,16 @@
+# Grid World MDP Config
+
+# Grid Layout Map:
+# S: Start, N: Normal, O: Obstacle, G: Goal (+1 reward, terminal), H: Hazard (-1 reward, terminal)
+grid:
+  - ['N', 'N', 'N', 'N', 'G']
+  - ['N', 'O', 'N', 'O', 'N']
+  - ['S', 'N', 'N', 'N', 'N']
+  - ['N', 'O', 'O', 'N', 'N']
+  - ['N', 'N', 'N', 'H', 'N']
+
+# MDP Parameters
+gamma: 0.9
+noise: 0.2          # 0.2 noise means 0.8 chance of success, 0.1 for each perpendicular direction
+threshold: 0.001    # Value Iteration convergence threshold
+step_cost: -0.04    # Reward for normal grid cells (cost to encourage short paths)
